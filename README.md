@@ -1,76 +1,153 @@
-# End-to-End DevOps CI/CD Pipeline Project
+# DevOps CI/CD Pipeline Project
 
+## What is this project?
+I built a portfolio website and created a complete CI/CD pipeline to automate building, deploying, and monitoring it using DevOps tools.
 
+---
+##Project Architecture##
 
-## Completed Tasks
+                   DEVELOPER
+                       │
+                  writes code
+                       │
+                       ▼
+                    VS CODE
+                       │
+                    git push
+                       │
+                       ▼
+                    GITHUB
+                       │
+                 Jenkins polls
+                 every 5 min
+                       │
+                       ▼
+                   JENKINS
+              (runs on Windows)
+                       │
+            ┌──────────────────┐
+            │   Jenkinsfile    │
+            │                  │
+            │ 1. Build image   │
+            │ 2. Tag image     │
+            │ 3. Login Hub     │
+            │ 4. Push image    │
+            │ 5. Cleanup       │
+            └────────┬─────────┘
+                     │
+                     ▼
+               DOCKER HUB
+          lalita15/devops-cicd-project
+               v1, v2, latest
+                     │
+                     │ image stored here
+                     │
+                     ▼
+              WSL2 - UBUNTU
+                     │
+              ┌──────────────┐
+              │    ANSIBLE   │
+              │  Playbook    │
+              │  runs these: │
+              │ kubectl apply│
+              └──────┬───────┘
+                     │
+                     ▼
+            KUBERNETES (Kind)
+          ┌────────────────────┐
+          │                    │
+          │  ┌───┐ ┌───┐ ┌───┐│
+          │  │Pod│ │Pod│ │Pod││  ← 3 replicas
+          │  │ 1 │ │ 2 │ │ 3 ││
+          │  └───┘ └───┘ └───┘│
+          │                    │
+          │  if pod crashes →  │
+          │  auto restart ♻️   │
+          │                    │
+          │  NodePort: 30080   │
+          └────────┬───────────┘
+                   │
+                   │ port-forward
+                   │
+          ┌────────▼───────────┐
+          │    MONITORING      │
+          │                    │
+          │  PROMETHEUS        │
+          │  collects metrics  │
+          │  CPU, RAM, Network │
+          │        │           │
+          │        ▼           │
+          │  GRAFANA           │
+          │  shows dashboard   │
+          │  real time graphs  │
+          └────────────────────┘
+                   │
+                   ▼
+            BROWSER ACCESS
+          localhost:8888  → Website
+          localhost:9090  → Prometheus
+          localhost:3000  → Grafana
 
-1. Website Development
+## What I did step by step
 
-* Created a portfolio website using HTML, CSS, and JavaScript.
-* Developed and tested the application locally in VS Code.
+**Step 1 - Built the Website**
+- Made a portfolio website using HTML, CSS and JavaScript
+- Tested it locally in VS Code
 
- 2. Source Code Management
+**Step 2 - Pushed to GitHub**
+- Created a Git repository
+- Pushed all code to GitHub
 
-* Initialized a Git repository.
-* Pushed the complete project to GitHub.
+**Step 3 - Dockerized the App**
+- Wrote a Dockerfile
+- Built a Docker image
+- Ran a container to test the website was working
 
-### 3. Dockerization
+**Step 4 - Set up Jenkins Pipeline**
+- Wrote a Jenkinsfile with pipeline stages
+- Connected Jenkins to GitHub using SCM polling
+- Jenkins now automatically builds the Docker image when code is pushed
 
-* Created a Dockerfile for the application.
-* Built a Docker image manually.
-* Ran a Docker container to verify the website was working correctly.
+**Step 5 - Connected Docker Hub**
+- Created a Docker Hub account
+- Generated a Personal Access Token for secure login
+- Added credentials in Jenkins
+- Jenkins pushes the image to Docker Hub after every build
+- Images are versioned as v1, v2, v3 and latest
 
-### 4. Jenkins CI Pipeline
+**Step 6 - Fixed Issues**
+- Docker login was failing with password so switched to Access Token
+- Fixed bat vs sh commands in Jenkinsfile for Windows Jenkins
+- Debugged using Jenkins Console Output
 
-* Created a Jenkinsfile for pipeline automation.
-* Configured a Jenkins Pipeline job.
-* Integrated Jenkins with GitHub using SCM.
-* Automated source code checkout and image build process.
+**Step 7 - Deployed on Kubernetes**
+- Set up a local Kubernetes cluster using Kind
+- Wrote deployment.yml to pull image from Docker Hub and run 3 pods
+- Wrote service.yml to expose the app on port 30080
+- If one pod crashes, Kubernetes automatically restarts it
 
-### 5. Docker Hub Integration
+**Step 8 - Automated with Ansible**
+- Wrote an Ansible playbook
+- Instead of running kubectl commands manually, just run one command and Ansible does everything automatically
 
-* Created a Docker Hub account.
-* Generated a Personal Access Token (PAT).
-* Configured Jenkins Credentials.
-* Tagged Docker images for Docker Hub.
-
-### 6. Troubleshooting & Debugging
-
-* Resolved Docker authentication issues.
-* Fixed Jenkins credential configuration problems.
-* Analyzed Jenkins Console Output for debugging.
-* Successfully completed Docker image push to Docker Hub.
-
-## Current Workflow
-
-
-VS Code
-   ↓
-GitHub
-   ↓
-Jenkins Pipeline
-   ↓
-Docker Build
-   ↓
-Docker Hub Push
+**Step 9 - Set up Monitoring**
+- Installed Helm (package manager for Kubernetes)
+- Installed Prometheus using Helm to collect cluster metrics
+- Installed Grafana using Helm to visualize the data
+- Connected Prometheus as data source in Grafana
+- Imported Kubernetes monitoring dashboard
+- Can now see CPU usage, memory usage, network traffic in real time
 
 
 ## Technologies Used
 
-* Git
-* GitHub
-* Jenkins
-* Jenkins Pipeline
-* Docker
-* Docker Hub
-* CI/CD
-
-## Next Steps
-
-* Deploy Docker container automatically using Jenkins
-* Learn Docker container management
-* Deploy application on Kubernetes
-* Add monitoring using Prometheus and Grafana
-
-
+- HTML, CSS, JavaScript
+- Git and GitHub
+- Jenkins
+- Docker and Docker Hub
+- Kubernetes (Kind)
+- Ansible
+- Helm
+- Prometheus
+- Grafana
 
