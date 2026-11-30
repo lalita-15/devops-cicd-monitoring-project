@@ -1,8 +1,17 @@
 # DevOps CI/CD Pipeline Project
 
-## What is this project?
-I built a portfolio website and created a complete CI/CD pipeline to automate building, deploying, and monitoring it using DevOps tools.
 
+Overview
+
+This project demonstrates an automated CI/CD pipeline for deploying a portfolio website using DevOps tools and practices.
+
+The goal of this project is to automate the deployment workflow, reduce manual intervention, and demonstrate how continuous integration and continuous deployment can be implemented for a web application.
+
+Project Architecture
+
+Developer → GitHub → Jenkins → Docker → Deployment → Monitoring
+
+The project uses a Jenkins pipeline to automate the deployment workflow. Source code is maintained in GitHub, and pipeline automation is configured using a Jenkinsfile.
 ---
 ##Project Architecture##
 
