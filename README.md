@@ -7,9 +7,7 @@ This project demonstrates an automated CI/CD pipeline for deploying a portfolio 
 
 The goal of this project is to automate the deployment workflow, reduce manual intervention, and demonstrate how continuous integration and continuous deployment can be implemented for a web application.
 
-Project Architecture
 
-Developer → GitHub → Jenkins → Docker → Deployment → Monitoring
 
 The project uses a Jenkins pipeline to automate the deployment workflow. Source code is maintained in GitHub, and pipeline automation is configured using a Jenkinsfile.
 ---
