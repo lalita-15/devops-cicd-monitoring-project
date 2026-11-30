@@ -3,13 +3,11 @@
 
 ## Overview
 
-This project demonstrates an automated CI/CD pipeline for deploying a portfolio website using DevOps tools and practices.
+This project demonstrates an end-to-end DevOps workflow for building, deploying, and monitoring a portfolio website using DevOps tools and practices.
 
-The goal of this project is to automate the deployment workflow, reduce manual intervention, and demonstrate how continuous integration and continuous deployment can be implemented for a web application.
+The project integrates CI/CD pipeline automation to streamline application deployment, Docker for containerization, and monitoring to observe application and deployment health. It demonstrates how automation, containerization, deployment, and monitoring work together to improve deployment reliability, visibility, and operational management.
 
-
-
-The project uses a Jenkins pipeline to automate the deployment workflow. Source code is maintained in GitHub, and pipeline automation is configured using a Jenkinsfile.
+The goal of this project is to minimize manual deployment effort, automate application delivery, and monitor the deployed application as part of a practical DevOps workflow.
 ---
 ##Project Architecture##
 
